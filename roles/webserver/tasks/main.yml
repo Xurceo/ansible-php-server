@@ -1,0 +1,26 @@
+- name: Install Nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+  notify: Restart nginx
+
+- name: Install PHP and extensions
+  ansible.builtin.dnf:
+    name:
+      - php
+      - php-fpm
+      - php-cli
+    state: present
+  notify: Restart php-fpm
+
+- name: Ensure Nginx is started and enabled
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Ensure PHP-FPM is started
+  ansible.builtin.service:
+    name: "php-fpm"
+    state: started
+    enabled: true

@@ -1,0 +1,6 @@
+- name: Setup Nginx + PHP on VM clone
+  hosts: webservers
+  become: true
+
+  roles:
+    - webserver
